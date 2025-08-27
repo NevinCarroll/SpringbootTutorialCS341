@@ -13,6 +13,14 @@ import jakarta.persistence.Table;
 public class Login {
     private static final long serialVersionUID = 1L;
 
+    public Login() {
+    }
+
+    public Login(String username, String rawPassword) {
+        this.username = username;
+        setRawPassword(rawPassword);
+    }
+
     @Id
     @GeneratedValue
     private Integer id;
@@ -45,6 +53,11 @@ public class Login {
 
     public void setHashedPassword(String hashedPassword) {
         this.hashedPassword = hashedPassword;
+    }
+
+    public void setRawPassword(String rawPassword) {
+        // XXX - This should *NEVER* be done in a real project
+        this.hashedPassword = Integer.toString(rawPassword.hashCode());
     }
 
     private static final String EOL = System.lineSeparator();
